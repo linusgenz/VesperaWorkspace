@@ -4,3 +4,6 @@
 [submodule "VesperaApps"]
 	path = VesperaApps
 	url = git@github.com:linusgenz/VesperaApps.git
+[submodule "VesperaRust"]
+	path = VesperaRust
+	url = https://github.com/linusgenz/VesperaRust

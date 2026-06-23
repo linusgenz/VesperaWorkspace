@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.24)
 
+set(CMAKE_C_COMPILER clang)
+set(CMAKE_CXX_COMPILER clang++)
+
+
 # NONE: no compiler needed at the envelope level; each subproject
 # configures its own toolchain via execute_process below.
 project(VesperaWorkspace NONE)
@@ -189,7 +193,7 @@ add_custom_target(build-kernel
 
 # ── Userspace libraries (vesplib, stella, lvgl, lua, …) ─────────
 add_custom_target(build-libs
-        COMMAND ${_build_os} --target sysroot_install
+        COMMAND ${_build_os} --target os-sysroot-install
         COMMENT "Building userspace libraries → sysroot"
 )
 
@@ -202,7 +206,7 @@ add_custom_target(build-apps
 # ── Full build: kernel + libs + apps  (no disk image) ───────────
 add_custom_target(build
         COMMAND ${_build_os}   --target os-build-kernel
-        COMMAND ${_build_os}   --target sysroot_install
+        COMMAND ${_build_os}   --target os-sysroot-install
         COMMAND ${_build_apps} --target install_apps
         COMMENT "Full build: kernel + libs + apps (no disk image)"
 )
@@ -227,7 +231,7 @@ add_custom_target(pack
 # disk-image — full pipeline: build everything, then pack.
 add_custom_target(disk-image
         COMMAND ${_build_os}   --target os-build-kernel
-        COMMAND ${_build_os}   --target sysroot_install
+        COMMAND ${_build_os}   --target os-sysroot-install
         COMMAND ${_build_apps} --target install_apps
         COMMAND bash ${SCRIPTS_DIR}/make_disk.sh
         ${BOOT_IMG}
@@ -335,8 +339,8 @@ add_custom_target(run-quick
 # run-full — full rebuild + pack + run.
 add_custom_target(run-full
         DEPENDS test_disk_image
-        COMMAND ${_build_os}   --target build-kernel
-        COMMAND ${_build_os}   --target sysroot_install
+        COMMAND ${_build_os}   --target os-build-kernel
+        COMMAND ${_build_os}   --target os-sysroot-install
         COMMAND ${_build_apps} --target install_apps
         COMMAND bash ${SCRIPTS_DIR}/make_disk.sh
         ${BOOT_IMG}
