@@ -7,7 +7,7 @@ KERNEL_ELF="$3"
 SRC_DIR="$4"
 
 # Größen
-IMG_SIZE_MB=256
+IMG_SIZE_MB=1512
 EFI_SIZE_MB=64
 
 MNT_DIR=$(mktemp -d)
@@ -37,7 +37,7 @@ LOOPDEV=$(sudo losetup -fP --show "$IMG_FILE")
 echo "[make_disk] Using loop device: $LOOPDEV"
 
 sudo mkfs.fat -F 32 -n "VesperaEFI"  "${LOOPDEV}p1"
-sudo mkfs.ext4 -L "VesperaRoot" "${LOOPDEV}p2"
+sudo mkfs.ext4 -O ^64bit,^metadata_csum -L "VesperaRoot" "${LOOPDEV}p2"
 
 # ────────────────────────────────────────────────────────────────
 # EFI Partition

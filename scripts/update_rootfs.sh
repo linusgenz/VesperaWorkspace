@@ -53,6 +53,14 @@ for dir in bin lib etc tmp mnt var root home; do
     fi
 done
 
+# Sync runtime /usr subtrees (JRE + shared assets, excluding dev headers/static libs)
+for subdir in usr/lib/jvm usr/share; do
+    if [[ -d "$SYSROOT_DIR/$subdir" ]]; then
+        sudo mkdir -p "$MNT_DIR/$subdir"
+        sudo rsync -a --delete "$SYSROOT_DIR/$subdir/" "$MNT_DIR/$subdir/"
+    fi
+done
+
 # VesperaOS-side assets (fonts, test images, etc.)
 if [[ -f "$SRC_DIR/assets/test.jpg" ]]; then
     sudo cp "$SRC_DIR/assets/test.jpg" "$MNT_DIR/"
