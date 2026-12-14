@@ -1,0 +1,30 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "vespera-debug",
+      "displayName": "VesperaOS (Cross Debug)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/cross-debug",
+      "toolchainFile": "${sourceDir}/VesperaOS/toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_C_COMPILER_WORKS": "TRUE",
+        "CMAKE_CXX_COMPILER_WORKS": "TRUE",
+        "CMAKE_ASM_COMPILER_WORKS": "TRUE"
+      }
+    },
+    {
+      "name": "vespera-tests",
+      "displayName": "VesperaOS (Host Unit Tests)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host-tests",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "VESPERA_BUILD_TESTS": "ON"
+      }
+    }
+  ]
+}
