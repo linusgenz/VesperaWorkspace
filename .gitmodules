@@ -13,3 +13,6 @@
 [submodule "VesperaLLVM"]
 	path = VesperaLLVM
 	url = git@github.com:linusgenz/VesperaLLVM.git
+[submodule "VesperaGUI"]
+	path = VesperaGUI
+	url = git@github.com:linusgenz/VesperaGUI.git
